@@ -1,0 +1,6 @@
+name: Agape
+version: '${version}'
+main: fr.agape.minecraft.AgapePlugin
+api-version: '${mcVersion}'
+description: Plugin Paper Agape
+authors: [ Matthieu-dgl ]
