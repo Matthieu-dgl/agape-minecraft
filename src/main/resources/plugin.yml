@@ -4,3 +4,16 @@ main: fr.agape.minecraft.AgapePlugin
 api-version: '${mcVersion}'
 description: Plugin Paper Agape
 authors: [ Matthieu-dgl ]
+commands:
+  invite:
+    description: Invite a player on the server
+    usage: /invite [pseudo]
+  sethome:
+    description: Create an homepoint
+    usage: /sethome [homename]
+  delhome:
+    description: Delete an homepoint
+    usage: /delhome [homename]
+  home:
+    description: Teleport to an homepoint
+    usage: /home [homename]

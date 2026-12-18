@@ -13,13 +13,10 @@ repositories {
 }
 
 dependencies {
-    // Depuis 26.1, Paper publie ses builds sous la forme "<version>.build.<n>-<canal>".
-    // Remplacer "+" par un build précis (ex. 26.4.build.12-stable) pour figer la version.
     compileOnly("io.papermc.paper:paper-api:$mcVersion.build.+")
 }
 
 java {
-    // Paper 26.x requiert Java 25 minimum.
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25
 }
@@ -42,8 +39,13 @@ tasks {
         }
     }
 
+    register<Copy>("deployPlugin") {
+        group = "deployment"
+        from(jar)
+        into(providers.gradleProperty("pluginsDir"))
+    }
+
     runServer {
-        // Télécharge et lance un serveur Paper de test avec le plugin : ./gradlew runServer
         minecraftVersion(mcVersion)
     }
 }
